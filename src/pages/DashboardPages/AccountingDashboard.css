@@ -827,3 +827,67 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* FIX: Accounting Quick Actions Layout */
+
+.accounting-dashboard .quick-actions {
+  padding: 24px !important;
+}
+
+.accounting-dashboard .actions-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 28px 20px !important;
+  align-items: start !important;
+}
+
+.accounting-dashboard .action-btn {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 8px !important;
+  height: auto !important;
+  min-height: 125px !important;
+  background: transparent !important;
+  border: none !important;
+}
+
+.accounting-dashboard .action-icon {
+  width: 64px !important;
+  height: 64px !important;
+  min-width: 64px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  border-radius: 16px !important;
+}
+
+.accounting-dashboard .action-label {
+  display: block !important;
+  text-align: center !important;
+  line-height: 1.4 !important;
+  white-space: normal !important;
+}
+
+@media (max-width: 480px) {
+  .accounting-dashboard .actions-grid {
+    gap: 20px 10px !important;
+  }
+}
+
+.accounting-dashboard .actions-grid {
+  align-content: start !important;
+  grid-auto-rows: max-content !important;
+  row-gap: 28px !important;
+}
+
+.accounting-dashboard .action-btn {
+  min-height: unset !important;
+  height: auto !important;
+  padding: 8px !important;
+  align-self: start !important;
+}

@@ -885,3 +885,74 @@
     min-height: 0;
   }
 }
+/* Tools Dashboard - Quick Actions Alignment Fix */
+
+.tools-dashboard .quick-actions {
+  padding: 21px;
+}
+
+.tools-dashboard .quick-actions .actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 24px;
+  justify-items: center;
+  align-items: start;
+}
+
+.tools-dashboard .quick-actions .action-btn {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 4px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
+  gap: 8px;
+  text-align: center;
+}
+
+.tools-dashboard .quick-actions .action-icon {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  flex: 0 0 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tools-dashboard .quick-actions .action-label {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  margin: 0 auto;
+  padding: 0;
+
+  text-align: center;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: normal;
+
+  position: static;
+  transform: none;
+}
+
+.tools-dashboard .quick-tools .tool-icon svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}
+
+.tools-dashboard .recent-activity .activity-type-icon {
+  color: #ffffff !important;
+}
+
+.tools-dashboard .recent-activity .activity-type-icon svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+  stroke: #ffffff !important;
+}

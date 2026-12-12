@@ -1192,3 +1192,74 @@
     font-size: 9px;
   }
 }
+/* Quick Actions - Final Spacing */
+.sales-dashboard .quick-actions {
+  width: 100%;
+  height: fit-content;
+  align-self: start;
+  box-sizing: border-box;
+}
+
+.sales-dashboard .quick-actions .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: minmax(120px, auto);
+    gap: 24px 20px;
+    justify-items: center;
+    align-items: stretch;
+    align-content: start;
+}
+
+.sales-dashboard .quick-actions .action-btn {
+    width: 100%;
+    max-width: 150px;
+    min-height: 120px;
+    padding: 12px 8px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    box-sizing: border-box;
+}
+
+.sales-dashboard .quick-actions .action-label {
+  text-align: center;
+  line-height: 1.35;
+}
+/* Sales Dashboard - Quick Actions Fix */
+.sales-dashboard .quick-actions .actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px 16px;
+  align-items: start;
+  justify-items: center;
+  align-content: start;
+  grid-auto-rows: minmax(130px, auto);
+}
+
+.sales-dashboard .quick-actions .action-btn {
+  width: 100%;
+  max-width: 110px;
+  min-height: 130px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.sales-dashboard .quick-actions .action-icon {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.sales-dashboard .quick-actions .action-label {
+  text-align: center;
+  line-height: 1.35;
+}

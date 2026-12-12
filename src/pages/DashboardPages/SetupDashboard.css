@@ -2147,3 +2147,19 @@
     font-size: 9px;
   }
 }
+/* FIX: SETUP DASHBOARD STAT ICONS */
+
+.setup-dashboard .setup-stat-icon,
+.setup-dashboard .setup-stat-icon svg {
+  color: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.setup-dashboard .setup-stat-icon svg path {
+  fill: #ffffff !important;
+}
+
+.setup-stat-green .setup-stat-title {
+  font-size: 9px;
+  letter-spacing: 0.02em;
+}

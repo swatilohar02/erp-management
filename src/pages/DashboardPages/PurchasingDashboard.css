@@ -3149,3 +3149,12 @@ h3 {
     font-size: 22px;
   }
 }
+
+.purchasing-dashboard .quick-action-icon {
+  color: #ffffff !important;
+}
+
+.purchasing-dashboard .quick-action-icon svg {
+  color: #ffffff !important;
+  fill: #ffffff;
+}

@@ -823,3 +823,35 @@
     transform: none;
   }
 }
+/* Reports Dashboard - Quick Actions Alignment */
+.reports-dashboard .quick-actions {
+  padding: 21px;
+  min-height: auto;
+}
+
+.reports-dashboard .actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 20px;
+  justify-items: center;
+  align-items: start;
+  align-content: start;
+  padding: 12px 0;
+}
+
+.reports-dashboard .action-btn {
+  width: 100%;
+  max-width: 150px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+}
+/* Recent Reports - White File Icons */
+.reports-dashboard .report-icon svg {
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}

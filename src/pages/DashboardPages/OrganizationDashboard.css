@@ -896,3 +896,64 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* ===== ORGANIZATION QUICK ACTIONS FIX ===== */
+
+.organization-dashboard .card.quick-actions {
+  width: 100%;
+  height: auto !important;
+  min-height: unset !important;
+  padding-bottom: 24px !important;
+  align-self: start;
+  box-sizing: border-box;
+}
+
+.organization-dashboard .card.quick-actions .actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  gap: 24px 20px;
+  justify-items: center;
+  align-items: start;
+  grid-auto-rows: auto;
+}
+
+.organization-dashboard .card.quick-actions .action-btn {
+  width: 100%;
+  max-width: 150px;
+  min-height: 120px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.organization-dashboard .card.quick-actions .action-icon {
+  flex-shrink: 0;
+}
+
+.organization-dashboard .card.quick-actions .action-label {
+  text-align: center;
+  line-height: 1.35;
+}
+
+
+.organization-dashboard .company-icon {
+  color: #ffffff !important;
+}
+
+.organization-dashboard .company-icon svg {
+  color: #ffffff !important;
+  fill: #ffffff;
+}
+
+.organization-dashboard .recent-activity .activity-type-icon {
+  color: #ffffff !important;
+}
+
+.organization-dashboard .recent-activity .activity-type-icon svg {
+  color: #ffffff !important;
+  fill: #ffffff;
+}

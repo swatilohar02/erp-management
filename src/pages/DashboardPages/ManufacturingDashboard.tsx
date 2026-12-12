@@ -757,7 +757,7 @@ export default function DashboardPage() {
       <header className="manufacturing-header">
         <div className="header-heading">
           <div className="header-heading-icon">
-            <FaIndustry />
+            <FaIndustry style={{ color: "#ffffff" }} />
           </div>
 
           <div>

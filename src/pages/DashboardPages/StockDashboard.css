@@ -1162,3 +1162,214 @@
 ::-webkit-scrollbar-thumb {
   background: #475569;
 }
+/* =========================================
+   STOCK DASHBOARD - QUICK ACTION ALIGNMENT
+   ========================================= */
+
+.stock-dashboard .quick-actions .actions-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+
+  column-gap: 12px !important;
+  row-gap: 20px !important;
+
+  align-items: start !important;
+  justify-items: center !important;
+}
+
+.stock-dashboard .quick-actions .action-btn {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 125px !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  align-items: center !important;
+  justify-content: flex-start !important;
+
+  gap: 10px !important;
+
+  padding: 8px 4px !important;
+  box-sizing: border-box !important;
+
+  text-align: center !important;
+}
+
+.stock-dashboard .quick-actions .action-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  flex-shrink: 0 !important;
+}
+
+.stock-dashboard .quick-actions .action-label {
+  display: block !important;
+
+  width: 100% !important;
+  max-width: 120px !important;
+
+  margin: 0 auto !important;
+  padding: 0 !important;
+
+  text-align: center !important;
+  line-height: 1.35 !important;
+
+  position: static !important;
+  transform: none !important;
+}
+/* =========================================
+   INVENTORY ITEMS - ALIGNMENT FIX
+   ========================================= */
+
+.stock-dashboard .stock-items .item-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) !important;
+  align-items: center !important;
+  gap: 20px !important;
+  padding: 15px 16px !important;
+  min-width: 0;
+}
+
+.stock-dashboard .stock-items .item-info {
+  min-width: 0;
+  width: 100%;
+}
+
+.stock-dashboard .stock-items .item-details {
+  display: grid !important;
+  grid-template-columns: 65px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 16px !important;
+  min-width: 0;
+  width: 100%;
+}
+
+.stock-dashboard .stock-items .item-quantity {
+  min-width: 0;
+  text-align: center;
+}
+
+.stock-dashboard .stock-items .item-warehouse {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.stock-dashboard .stock-items .item-status {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.stock-dashboard .stock-items .item-status .status-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap;
+  width: auto !important;
+  min-width: 85px;
+  height: auto !important;
+  padding: 10px 14px !important;
+  border-radius: 999px !important;
+  font-size: 11px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stock-dashboard .stock-items .item-row {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .stock-dashboard .stock-items .item-details {
+    grid-template-columns: 65px minmax(0, 1fr) auto !important;
+    gap: 10px !important;
+  }
+}
+
+.stock-dashboard .stock-metrics .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stock-dashboard .stock-metrics .metric-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.stock-dashboard .stock-metrics .metric-icon {
+  flex-shrink: 0;
+}
+
+.stock-dashboard .stock-metrics .metric-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stock-dashboard .stock-metrics .metric-label {
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+}
+
+.stock-dashboard .stock-metrics .metric-value {
+  white-space: nowrap;
+  line-height: 1.4;
+}
+/* Inventory Metrics - Width & Alignment Fix */
+
+.stock-dashboard .stock-metrics {
+  grid-column: 1 / -1 !important;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.stock-dashboard .stock-metrics .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.stock-dashboard .stock-metrics .metric-item {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+}
+
+.stock-dashboard .stock-metrics .metric-icon {
+  flex-shrink: 0;
+}
+
+.stock-dashboard .stock-metrics .metric-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.stock-dashboard .stock-metrics .metric-label {
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  line-height: 1.5;
+}
+
+.stock-dashboard .stock-metrics .metric-value {
+  white-space: nowrap;
+}
