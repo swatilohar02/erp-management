@@ -9,6 +9,8 @@ import {
   FaEnvelope,
   FaPhone,
   FaLock,
+  FaEye,
+  FaEyeSlash,
   FaPlus,
   FaTimes,
   FaCalendarAlt,
@@ -44,6 +46,8 @@ export default function UserForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [firstName, setFirstName] = useState('');
   const [middleName, setMiddleName] = useState('');
   const [lastName, setLastName] = useState('');
@@ -783,15 +787,26 @@ export default function UserForm() {
                     <label className="uf-label">
                       <FaLock className="uf-label-icon" /> Password <span className="uf-required">*</span>
                     </label>
-                    <input
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      onBlur={() => handleFieldBlur('password', password)}
-                      className={`form-field ${fieldErrors.password ? 'field-error' : ''}`}
-                      placeholder="Enter password (min 6 chars)"
-                      disabled={submitting}
-                    />
+                    <div className="uf-password-input-wrapper">
+  <input
+    type={showPassword ? "text" : "password"}
+    value={password}
+    onChange={(e) => setPassword(e.target.value)}
+    onBlur={() => handleFieldBlur('password', password)}
+    className={`form-field ${fieldErrors.password ? 'field-error' : ''}`}
+    placeholder="Enter password (min 6 chars)"
+    disabled={submitting}
+  />
+  <button
+    type="button"
+    className="uf-password-toggle"
+    onClick={() => setShowPassword(prev => !prev)}
+    disabled={submitting}
+    aria-label={showPassword ? "Hide password" : "Show password"}
+  >
+    {showPassword ? <FaEyeSlash /> : <FaEye />}
+  </button>
+</div>
                     {fieldErrors.password && (
                       <div className="uf-error-text">
                         <FaExclamationCircle className="uf-error-icon" />
@@ -804,15 +819,26 @@ export default function UserForm() {
                     <label className="uf-label">
                       <FaLock className="uf-label-icon" /> Confirm Password <span className="uf-required">*</span>
                     </label>
-                    <input
-                      type="password"
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                      onBlur={() => handleFieldBlur('confirmPassword', confirmPassword)}
-                      className={`form-field ${fieldErrors.confirmPassword ? 'field-error' : ''}`}
-                      placeholder="Confirm your password"
-                      disabled={submitting}
-                    />
+                    <div className="uf-password-input-wrapper">
+  <input
+    type={showConfirmPassword ? "text" : "password"}
+    value={confirmPassword}
+    onChange={(e) => setConfirmPassword(e.target.value)}
+    onBlur={() => handleFieldBlur('confirmPassword', confirmPassword)}
+    className={`form-field ${fieldErrors.confirmPassword ? 'field-error' : ''}`}
+    placeholder="Confirm your password"
+    disabled={submitting}
+  />
+  <button
+    type="button"
+    className="uf-password-toggle"
+    onClick={() => setShowConfirmPassword(prev => !prev)}
+    disabled={submitting}
+    aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+  >
+    {showConfirmPassword ? <FaEyeSlash /> : <FaEye />}
+  </button>
+</div>
                     {fieldErrors.confirmPassword && (
                       <div className="uf-error-text">
                         <FaExclamationCircle className="uf-error-icon" />

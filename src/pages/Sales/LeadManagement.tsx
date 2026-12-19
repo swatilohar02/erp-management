@@ -106,7 +106,7 @@ function buildCalendarGrid(year: number, month: number): (Date | null)[] {
 
 // ─── raw API record -> display record ──────────────────────────────────
 
-function mapApiLeadToDisplay(raw: any, formatDate: (d: string) => string): LeadDisplay {
+function mapApiLeadToDisplay(raw: any): LeadDisplay {
   const firstName = raw.first_name || "";
   const lastName = raw.last_name || "";
   return {
@@ -123,7 +123,7 @@ function mapApiLeadToDisplay(raw: any, formatDate: (d: string) => string): LeadD
     city: raw.city || "",
     country: raw.country || "",
     createdOn: raw.creation || raw.createdOn || new Date().toISOString(),
-    createdAgo: formatDate(raw.creation || raw.createdOn || new Date().toISOString()),
+    createdAgo: raw.creation || raw.createdOn || "",
   };
 }
 
@@ -134,7 +134,7 @@ function extractList(raw: any): any[] {
 
 export default function LeadManagement() {
   const navigate = useNavigate();
-  const { theme } = useAdminTheme();
+  const { theme, formatDate: globalFormatDate } = useAdminTheme();
 
   const [leads, setLeads] = useState<LeadDisplay[]>([]);
   const [rawLeads, setRawLeads] = useState<any[]>([]); 
@@ -144,6 +144,15 @@ export default function LeadManagement() {
 
   const [] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
+
+useEffect(() => {
+  const timer = setTimeout(() => {
+    setDebouncedSearchTerm(searchTerm);
+  }, 400);
+
+  return () => clearTimeout(timer);
+}, [searchTerm]);
   const [statusFilter, setStatusFilter] = useState<string>("all");
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
@@ -258,7 +267,7 @@ export default function LeadManagement() {
     setCurrentPage(1);
     setShowDateFilter(false);
     // Fetch leads with date filter applied
-    fetchLeadsWithFilters(statusFilter, tempDateFrom, tempDateTo);
+    fetchLeadsWithFilters(statusFilter, tempDateFrom, tempDateTo, searchTerm);
   };
 
   const clearDateFilterBadge = () => {
@@ -267,7 +276,7 @@ export default function LeadManagement() {
     setTempDateFrom(null);
     setTempDateTo(null);
     // Refresh leads without date filter
-    fetchLeadsWithFilters(statusFilter, null, null);
+    fetchLeadsWithFilters(statusFilter, null, null, searchTerm);
   };
 
   const dateFilterButtonLabel =
@@ -277,34 +286,23 @@ export default function LeadManagement() {
 
   const calendarCells = buildCalendarGrid(calendarViewDate.getFullYear(), calendarViewDate.getMonth());
 
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    const nowDate = new Date();
-    const diffMs = nowDate.getTime() - date.getTime();
-    const diffMins = Math.floor(diffMs / 60000);
-    const diffHours = Math.floor(diffMs / 3600000);
-    const diffDays = Math.floor(diffMs / 86400000);
 
-    if (diffMins < 1) return "Just now";
-    if (diffMins < 60) return `${diffMins} min`;
-    if (diffHours < 24) return `${diffHours} h`;
-    if (diffDays < 7) return `${diffDays} d`;
-    if (diffDays < 30) return `${Math.floor(diffDays / 7)} w`;
-    if (diffDays < 365) return `${Math.floor(diffDays / 30)} mo`;
-    return `${Math.floor(diffDays / 365)} y`;
-  };
 
   // ─── fetch from GET /lead with status and date filters ──────────────
 
   const fetchLeadsWithFilters = async (
     status?: string, 
     fromDate?: Date | null, 
-    toDate?: Date | null
+    toDate?: Date | null,
+    search?: string
   ) => {
     setLoading(true);
     setError(null);
     try {
       const params = new URLSearchParams();
+      if (search?.trim()) {
+      params.append("search", search.trim());
+     }
       
       // ✅ SERVER-SIDE PAGINATION PARAMS
       params.append('page', String(currentPage));
@@ -338,7 +336,7 @@ export default function LeadManagement() {
         console.log("First raw lead record:", list[0]);
       }
 
-      const transformedData: LeadDisplay[] = list.map((item) => mapApiLeadToDisplay(item, formatDate));
+      const transformedData: LeadDisplay[] = list.map((item) => mapApiLeadToDisplay(item));
 
       // ✅ Set total items from API response
       const total = response.data?.data?.total ?? response.data?.total ?? transformedData.length;
@@ -382,19 +380,18 @@ export default function LeadManagement() {
     { value: 'Converted', label: 'Converted' },
   ];
 
-  // Initial load
-  useEffect(() => {
-    fetchLeadsWithFilters();
-  }, []);
+  
 
   // ✅ Fetch when filters or pagination changes
-  useEffect(() => {
-    fetchLeadsWithFilters(
-      statusFilter === 'all' ? undefined : statusFilter,
-      dateFrom,
-      dateTo
-    );
-  }, [currentPage, itemsPerPage]);
+// Fetch when filters, debounced search or pagination changes
+useEffect(() => {
+  fetchLeadsWithFilters(
+    statusFilter === 'all' ? undefined : statusFilter,
+    dateFrom,
+    dateTo,
+    debouncedSearchTerm
+  );
+}, [currentPage, itemsPerPage, statusFilter, dateFrom, dateTo, debouncedSearchTerm]);
 
   // ✅ Reset to first page when search changes
   useEffect(() => {
@@ -797,6 +794,7 @@ export default function LeadManagement() {
                   <th className="jc-th">Lead ID</th>
                   <th className="jc-th">Name</th>
                   <th className="jc-th">Organization</th>
+                  <th className="jc-th">Date</th>
                   <th className="jc-th">Email</th>
                   <th className="jc-th">Mobile No</th>
                   <th className="jc-th">Status</th>
@@ -836,6 +834,7 @@ export default function LeadManagement() {
                         <FaBuilding size={10} className="jc-company-icon" />
                         {row.organizationName || "—"}
                       </td>
+                      <td className="jc-td">{globalFormatDate(row.createdOn)}</td>
                       <td className="jc-td">{row.email || "—"}</td>
                       <td className="jc-td">{row.mobileNo || "—"}</td>
                       <td className="jc-td">
@@ -943,6 +942,13 @@ export default function LeadManagement() {
                             <span className="sales-mobile-detail-label">Organization</span>
                             <span className="sales-mobile-detail-value">
                               {row.organizationName || "—"}
+                            </span>
+                          </div>
+
+                          <div className="sales-mobile-detail-row">
+                            <span className="sales-mobile-detail-label">Date</span>
+                            <span className="sales-mobile-detail-value">
+                              {globalFormatDate(row.createdOn)}
                             </span>
                           </div>
 

@@ -145,6 +145,42 @@
   flex-direction: column;
   gap: 4px;
 }
+/* Password visibility toggle */
+.uf-password-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.uf-password-input-wrapper .form-field {
+  width: 100%;
+  padding-right: 42px;
+}
+
+.uf-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.uf-password-toggle:hover {
+  color: #4f46e5;
+}
+
+.uf-password-toggle:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 
 .uf-label {
   display: flex;

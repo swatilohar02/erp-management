@@ -30,9 +30,15 @@ const toISODate = (d: Date): string => {
 
 const formatDisplayDate = (iso: string): string => {
   if (!iso) return '';
-  const [y, m, d] = iso.split('-').map(Number);
-  const date = new Date(y, m - 1, d);
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+  const [year, month, day] = iso.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+
+  return date.toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  });
 };
 
 const WEEKDAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
@@ -272,13 +278,7 @@ export default function PurchaseInvoice() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   
-  let theme = 'light';
-  try {
-    const context = useAdminTheme();
-    theme = context.theme;
-  } catch (error) {
-    console.log('Using default light theme');
-  }
+ const { theme, formatDate } = useAdminTheme();
 
   const [filterText, setFilterText] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('All');
@@ -1048,7 +1048,7 @@ export default function PurchaseInvoice() {
                     </div>
                   </td>
                   <td className="inv-td">{inv.supplier}</td>
-                  <td className="inv-td">{new Date(inv.date).toLocaleDateString()}</td>
+                  <td className="inv-td">{formatDate(toISODate(new Date(inv.date)))}</td>
                   {/*<td className="inv-td">{inv.currency} {inv.totalAmount.toLocaleString()}</td>*/}
                   <td className={`inv-td ${inv.balanceAmount > 0 && new Date(inv.dueDate) < new Date() ? 'inv-balance-overdue' : ''}`}>
                     {inv.currency} {inv.balanceAmount.toLocaleString()}
@@ -1172,7 +1172,7 @@ export default function PurchaseInvoice() {
                           <span className="inv-mobile-detail-label">Date</span>
                           <div className="inv-mobile-detail-date">
                             <FaCalendarAlt size={10} style={{ marginRight: 4 }} />
-                            <span>{new Date(inv.date).toLocaleDateString()}</span>
+                            <span>{formatDate(inv.date)}</span>
                           </div>
                         </div>
 

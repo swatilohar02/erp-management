@@ -45,7 +45,7 @@ interface ApiResponse {
 
 export default function RoleList() {
   const navigate = useNavigate();
-  const { theme } = useAdminTheme();
+  const { theme, formatDate } = useAdminTheme();
 
   const [roles, setRoles] = useState<Role[]>([]);
   const [filteredRoles, setFilteredRoles] = useState<Role[]>([]);
@@ -351,13 +351,9 @@ export default function RoleList() {
                       <td className="rl-td">
                         {getStatusBadge(row.disabled)}
                       </td>
-                      <td className="rl-td rl-td-date">
-                        {row.creation ? new Date(row.creation).toLocaleDateString("en-IN", { 
-                          day: "2-digit", 
-                          month: "short", 
-                          year: "numeric" 
-                        }) : "—"}
-                      </td>
+                       <td className="rl-td rl-td-date">
+                          {row.creation ? formatDate(row.creation) : "—"}
+                       </td>
                       <td className="rl-td rl-td-meta" onClick={(e) => e.stopPropagation()}>
                         <div className="rl-action-wrapper">
                           {/* Settings Button - Left side */}

@@ -140,16 +140,7 @@ const formatMoney = (v: unknown): string => {
   });
 };
 
-const formatDate = (value: string | null | undefined): string => {
-  if (!value) return "—";
-  const d = new Date(value);
-  if (isNaN(d.getTime())) return "—";
-  return d.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-};
+
 
 /** Local-time YYYY-MM-DD (no timezone drift) */
 const toISODate = (d: Date): string => {
@@ -162,7 +153,7 @@ const toISODate = (d: Date): string => {
 /* ─────────────────── Component ─────────────────── */
 
 const CreditListingPage: React.FC = () => {
-  const { theme } = useAdminTheme();
+  const { theme, formatDate } = useAdminTheme();
   const navigate = useNavigate();
 
   const [searchTerm, setSearchTerm] = useState("");
@@ -217,14 +208,9 @@ const CreditListingPage: React.FC = () => {
 
   /* ─── Date picker helpers ─── */
 
-  const formatDateDisplay = (dateStr: string) => {
+const formatDateDisplay = (dateStr: string) => {
     if (!dateStr) return "";
-    const date = new Date(dateStr);
-    return date.toLocaleDateString("en-US", {
-      month: "short",
-      day: "2-digit",
-      year: "numeric",
-    });
+    return formatDate(dateStr);
   };
 
   const getDaysInMonth = (date: Date) => {
@@ -439,7 +425,7 @@ const CreditListingPage: React.FC = () => {
         status: e.status || "Draft",
         createdOn: formatDate(e.creation),
       })),
-    [paginated]
+    [paginated, formatDate]
   );
 
   const getStartIndex = () => (validCurrentPage - 1) * itemsPerPage + 1;

@@ -194,7 +194,7 @@ export default function WorkOrderList() {
   const urlAutoFilter = searchParams.get("autoFilter") === "1";
   const isUrlFiltered = !!urlStatus && urlAutoFilter;
 
-  const { theme } = useAdminTheme();
+  const { theme, formatDate } = useAdminTheme();
 
   const [loading, setLoading] = useState(false);
 
@@ -375,10 +375,8 @@ export default function WorkOrderList() {
   };
 
   const formatDisplayDate = (dateString: string) => {
-    if (!dateString) return '';
-    const date = new Date(dateString);
-    return isNaN(date.getTime()) ? dateString : date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-  };
+  return formatDate(dateString);
+};
 
   const calculateJobCardProgress = (total: number = 0, completed: number = 0): number => {
     if (total === 0) return 0;
@@ -635,11 +633,9 @@ export default function WorkOrderList() {
     return { daysInMonth, firstDayOfMonth };
   };
 
-  const formatDateDisplay = (dateStr: string) => {
-    if (!dateStr) return '';
-    const date = new Date(dateStr);
-    return isNaN(date.getTime()) ? dateStr : date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-  };
+const formatDateDisplay = (dateStr: string) => {
+  return formatDate(dateStr);
+};
 
   const handlePrevMonth = () => {
     setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1));
@@ -1181,7 +1177,7 @@ export default function WorkOrderList() {
                       <td className="wo-td wo-td-dates">
                         <div className="wo-date-range">
                           <FaCalendarAlt size={12} style={{ color: 'var(--text-secondary)', marginRight: '4px' }} />
-                          <span>{row.displayStartDate || new Date(row.plannedStartDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
+                          <span>{row.displayStartDate || formatDate(row.plannedStartDate)}</span>
                         </div>
                       </td>
                       <td className="wo-td wo-td-meta" onClick={(e) => e.stopPropagation()}>
@@ -1366,7 +1362,7 @@ export default function WorkOrderList() {
                               <span className="wo-mobile-detail-label">Planned Dates</span>
                               <div className="wo-date-range">
                                 <FaCalendarAlt size={12} style={{ color: 'var(--text-secondary)', marginRight: '4px' }} />
-                                <span>{row.displayStartDate || new Date(row.plannedStartDate).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}</span>
+                                <span>{row.displayStartDate || formatDate(row.plannedStartDate)}</span>
                               </div>
                             </div>
 

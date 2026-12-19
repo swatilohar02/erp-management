@@ -2324,10 +2324,17 @@ export default function PurchaseOrderForm() {
                 </label>
                 <input
                   type="tel"
+                  inputMode="numeric"
+                  maxLength={10}
                   value={newSupplier.mobile_no}
-                  onChange={(e) => setNewSupplier(prev => ({ ...prev, mobile_no: e.target.value }))}
-                  placeholder="Enter phone number"
-                  className="pof-form-field"
+                  onChange={(e) =>
+                  setNewSupplier(prev => ({
+                  ...prev,
+                  mobile_no: e.target.value.replace(/\D/g, '').slice(0, 10)
+        }))
+    }
+      placeholder="Enter phone number"
+      className="pof-form-field"
                   style={{
                     width: '100%',
                     padding: '8px 12px',

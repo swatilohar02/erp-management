@@ -139,7 +139,7 @@ const ENTRY_TYPES: EntryType[] = [
 export default function Stockentry() {
   const navigate = useNavigate();
   
-  const { theme,  } = useAdminTheme();
+  const { theme, formatDate  } = useAdminTheme();
 
 
   const [stockEntries, setStockEntries] = useState<StockEntryDisplay[]>([]);
@@ -158,6 +158,8 @@ export default function Stockentry() {
   // ─── Date Filter States ────────────────────────────────────────────────
   const [fromDate, setFromDate] = useState<string>("");
   const [toDate, setToDate] = useState<string>("");
+  const [appliedFromDate, setAppliedFromDate] = useState<string>("");
+  const [appliedToDate, setAppliedToDate] = useState<string>("");
   const [showDatePicker, setShowDatePicker] = useState<boolean>(false);
   const [currentMonth, setCurrentMonth] = useState<Date>(new Date());
   const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
@@ -197,11 +199,10 @@ export default function Stockentry() {
     }
   };
 
-  const formatDisplayDate = (dateString: string) => {
-    if (!dateString) return '';
-    const date = new Date(dateString);
-    return isNaN(date.getTime()) ? dateString : date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
-  };
+const formatDisplayDate = (dateString: string): string => {
+  if (!dateString) return "";
+  return formatDate(dateString);
+};
 
 
 
@@ -251,7 +252,7 @@ export default function Stockentry() {
 
   const handleDateClick = (day: number) => {
     const date = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), day);
-    const dateStr = date.toISOString().split('T')[0];
+    const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
     
     if (!fromDate || (fromDate && toDate)) {
       setFromDate(dateStr);
@@ -266,30 +267,42 @@ export default function Stockentry() {
     }
   };
 
-  const handleApplyDateFilter = () => {
-    if (fromDate && toDate) {
-      setCurrentPage(1);
-      setShowDatePicker(false);
-      fetchStockEntries();
-    }
-  };
-
-  const handleClearDateFilter = () => {
-    setFromDate('');
-    setToDate('');
+ const handleApplyDateFilter = () => {
+  if (fromDate && toDate) {
+    setAppliedFromDate(fromDate);
+    setAppliedToDate(toDate);
     setCurrentPage(1);
     setShowDatePicker(false);
-    fetchStockEntries();
-  };
+  }
+};
+
+const handleClearDateFilter = () => {
+  setFromDate("");
+  setToDate("");
+  setAppliedFromDate("");
+  setAppliedToDate("");
+  setCurrentPage(1);
+  setShowDatePicker(false);
+};
 
   const setQuickDateRange = (days: number) => {
-    const today = new Date();
-    const from = new Date(today);
-    from.setDate(today.getDate() - days);
-    setFromDate(from.toISOString().split('T')[0]);
-    setToDate(today.toISOString().split('T')[0]);
-    setCurrentPage(1);
-  };
+  const today = new Date();
+  const from = new Date(today);
+
+  from.setDate(today.getDate() - days);
+
+  const formatLocalDate = (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+
+  const formattedFrom = formatLocalDate(from);
+  const formattedTo = formatLocalDate(today);
+
+  setFromDate(formattedFrom);
+  setToDate(formattedTo);
+  setAppliedFromDate(formattedFrom);
+  setAppliedToDate(formattedTo);
+  setCurrentPage(1);
+};
 
   const fetchStockEntries = async () => {
     setLoading(true);
@@ -305,11 +318,11 @@ export default function Stockentry() {
         params.append('type', typeFilter);
       }
       
-      if (fromDate) {
-        params.append('date_from', fromDate);
+      if (appliedFromDate) {
+          params.append('date_from', appliedFromDate);
       }
-      if (toDate) {
-        params.append('date_to', toDate);
+      if (appliedToDate) {
+          params.append('date_to', appliedToDate);
       }
 
       const url = `/stock-entry${params.toString() ? `?${params.toString()}` : ''}`;
@@ -394,7 +407,7 @@ export default function Stockentry() {
     } else {
       fetchStockEntries();
     }
-  }, [typeFilter, fromDate, toDate]);
+ }, [typeFilter, appliedFromDate, appliedToDate]);
 
   const filteredData = stockEntries.filter((item) => {
     const matchesType = typeFilter === "all" || item.entryType === typeFilter;
@@ -472,13 +485,15 @@ export default function Stockentry() {
     navigate(`/stock-entry/${encodeURIComponent(item.id)}`);
   };
 
-  const clearFilters = () => {
-    setSearchTerm("");
-    setTypeFilter("all");
-    setFromDate("");
-    setToDate("");
-    setCurrentPage(1);
-  };
+const clearFilters = () => {
+  setSearchTerm("");
+  setTypeFilter("all");
+  setFromDate("");
+  setToDate("");
+  setAppliedFromDate("");
+  setAppliedToDate("");
+  setCurrentPage(1);
+};
 
   const getStartIndex = () => {
     if (totalFilteredItems === 0) return 0;
@@ -752,11 +767,11 @@ export default function Stockentry() {
               <strong>Type:</strong> {typeFilter}
             </span>
           )}
-          {fromDate && toDate && (
-            <span style={{ color: "var(--text-primary)" }}>
-              <strong>Date Range:</strong> {formatDateDisplay(fromDate)} - {formatDateDisplay(toDate)}
-            </span>
-          )}
+           {appliedFromDate && appliedToDate && (
+             <span style={{ color: "var(--text-primary)" }}>
+            <strong>Date Range:</strong> {formatDateDisplay(appliedFromDate)} - {formatDateDisplay(appliedToDate)}
+           </span>
+         )}
           <button onClick={clearFilters} className="se-clear-filters">
             <FaTimes size={10} /> Clear All
           </button>
