@@ -106,7 +106,7 @@ const GENDER_ICONS: Record<string, JSX.Element> = {
 
 export default function Employee() {
   const navigate = useNavigate();
-  const { theme } = useAdminTheme();
+  const { theme, formatDate } = useAdminTheme();
 
   const [employees, setEmployees] = useState<EmployeeDisplay[]>([]);
   const [loading, setLoading] = useState(false);
@@ -532,7 +532,7 @@ export default function Employee() {
                         <div className="emp-date-info">
                           <FaCalendarAlt size={10} className="emp-date-icon" />
                           {row.joiningDate
-                            ? new Date(row.joiningDate).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+                            ? formatDate(row.joiningDate)
                             : "—"}
                         </div>
                       </td>

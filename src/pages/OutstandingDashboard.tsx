@@ -7,8 +7,10 @@ import {
   FaPrint,
   FaDownload
 } from 'react-icons/fa';
+import { useAdminTheme } from '../admin-theme/AdminThemeContext';
 
 const OutstandingDashboard: React.FC = () => {
+  const { formatDate } = useAdminTheme();
   const [selectedCustomer, setSelectedCustomer] = useState<string>('all');
   const [dateRange, setDateRange] = useState<{ start: string; end: string }>({ start: '', end: '' });
 
@@ -92,13 +94,6 @@ const OutstandingDashboard: React.FC = () => {
     }).format(amount);
   };
 
-  const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString('en-IN', {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric'
-    });
-  };
 
   return (
     <div className="outstanding-dashboard">

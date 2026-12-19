@@ -280,10 +280,13 @@ const mapApiRecordToInvoice = (o: InvoiceApiRecord): CustomerInvoice => ({
 export default function CustomerInvoices() {
   const navigate = useNavigate();
 
-  let theme = 'light';
+let theme = 'light';
+  let formatDate = (dateString: string) =>
+    dateString ? new Date(dateString).toLocaleDateString() : '-';
   try {
     const context = useAdminTheme();
     theme = context.theme;
+    formatDate = context.formatDate;
   } catch (error) {
     console.log('Using default light theme');
   }
@@ -861,11 +864,11 @@ export default function CustomerInvoices() {
                       </div>
                     </td>
                     <td className="ci-td">
-                      {invoice.postingDate ? new Date(invoice.postingDate).toLocaleDateString() : '-'}
+                      {invoice.postingDate ? formatDate(invoice.postingDate) : '-'}
                     </td>
                     <td className="ci-td">
                       <div style={{ color: isOverdue(invoice) ? 'var(--danger-color, #ef4444)' : undefined, fontWeight: isOverdue(invoice) ? 600 : undefined }}>
-                        {invoice.dueDate ? new Date(invoice.dueDate).toLocaleDateString() : '-'}
+                        {invoice.dueDate ? formatDate(invoice.dueDate) : '-'}
                       </div>
                     </td>
                     <td className="ci-td">
@@ -1030,14 +1033,12 @@ export default function CustomerInvoices() {
               <div className="sales-mobile-card-details">
                 
 
-                <div className="sales-mobile-detail-row">
+                 <div className="sales-mobile-detail-row">
                   <span className="sales-mobile-detail-label">
                     Posting Date
                   </span>
                   <span className="sales-mobile-detail-value">
-                    {item.postingDate
-                      ? new Date(item.postingDate).toLocaleDateString()
-                      : '-'}
+                    {item.postingDate ? formatDate(item.postingDate) : '-'}
                   </span>
                 </div>
 
@@ -1053,9 +1054,7 @@ export default function CustomerInvoices() {
                         : undefined,
                     }}
                   >
-                    {item.dueDate
-                      ? new Date(item.dueDate).toLocaleDateString()
-                      : '-'}
+                    {item.dueDate ? formatDate(item.dueDate) : '-'}
                   </span>
                 </div>
 
