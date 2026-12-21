@@ -6,7 +6,7 @@ import "./LoginPage.css";
 import { useAdminTheme } from '../admin-theme/AdminThemeContext';
 import api from '../services/api';
 import { storage } from '../utils/storage';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo1.png';
 
 export default function LoginPage() {
 

@@ -296,7 +296,9 @@ useEffect(() => {
     toDate?: Date | null,
     search?: string
   ) => {
+    if (!search?.trim()) {
     setLoading(true);
+  }
     setError(null);
     try {
       const params = new URLSearchParams();
@@ -352,7 +354,9 @@ useEffect(() => {
         setError(err.message || "An error occurred while loading leads");
       }
     } finally {
+      if (!search?.trim()) {
       setLoading(false);
+  }
     }
   };
 
