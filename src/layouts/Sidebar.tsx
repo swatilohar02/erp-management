@@ -4,7 +4,7 @@ import React, { useState, useEffect, type JSX } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import './Sidebar.css';
 import { useModule, type ModuleType } from '../context/ModuleContext';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo1.png';
 import { UserIcon, X } from 'lucide-react';
 import { GiHumanCannonball } from 'react-icons/gi';
 import { RiQuillPenAiLine } from 'react-icons/ri';
@@ -934,7 +934,7 @@ export default function Sidebar({
   alt="Sculptotech Logo"
   className="erp-footer-logo"
 />
-            <span className="erp-footer-text">Sculpt-ERP</span>
+            <span className="erp-footer-text">SculptERP</span>
           </a>
         </div>
       </aside>

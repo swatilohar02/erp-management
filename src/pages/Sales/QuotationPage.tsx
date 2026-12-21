@@ -653,6 +653,10 @@ export default function QuotationPage() {
       params.append('page', String(currentPage));
       params.append('limit', String(itemsPerPage));
 
+      if (debouncedFilterText.trim()) {
+        params.append('search', debouncedFilterText.trim());
+      }
+
       if (selectedStatus && selectedStatus !== 'All') {
         params.append('status', selectedStatus);
       }

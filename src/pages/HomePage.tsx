@@ -18,7 +18,7 @@ import {
   FaShoppingCart,
 
 } from "react-icons/fa";
-import logo from '../assets/logo.png';
+import logo from '../assets/logo1.png';
 import "./HomePage.css";
 
 // 🆕 Report enabled modules to the ERP chatbot.
